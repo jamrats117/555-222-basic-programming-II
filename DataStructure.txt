@@ -1,0 +1,71 @@
+# Task 1: เก็บรายชื่อยาที่ผู้ป่วยได้รับ 3 รายการ แล้วพิมพ์รายการทั้งหมด
+meds = ["Metformin", "Amlodipine", "Atorvastatin"]
+print(meds)
+
+// =======================
+// =======================
+
+# Task 2: แสดงยาตัวสุดท้าย แล้วเปลี่ยนขนาดยาตัวที่ 2 (จำลองเป็นข้อความ)
+meds = ["Metformin 500mg", "Amlodipine 5mg", "Atorvastatin 20mg"]
+print("Last med:", meds[-1])
+
+meds[1] = "Amlodipine 10mg"
+print("Updated list:", meds)
+
+// =======================
+// =======================
+
+# Task 3: วนพิมพ์ชื่อยาออกมาทีละรายการ
+meds = ["Metformin", "Amlodipine", "Atorvastatin"]
+for m in meds:
+    print("Drug:", m)
+
+// =======================
+// =======================
+
+# Task 4: เก็บข้อมูล vital signs แบบ tuple: (SBP, DBP, HR) แล้วพิมพ์ค่า HR
+vital = (120, 80, 72)
+print("HR:", vital[2])
+
+// =======================
+// =======================
+
+# Task 5: สร้าง dict ข้อมูลผู้ป่วย แล้วพิมพ์เฉพาะอายุและน้ำหนัก
+patient = {"name": "Somchai", "age": 50, "weight": 78, "height_cm": 170}
+print("Age:", patient["age"])
+print("Weight:", patient["weight"])
+
+// =======================
+// =======================
+
+# Task 6: เก็บผลน้ำตาล 4 ครั้งของผู้ป่วย แล้วหาค่าสูงสุด
+labs = {"glucose": [95, 102, 110, 98]}
+print("Max glucose:", max(labs["glucose"]))
+
+// =======================
+// =======================
+
+# Task 7: เก็บรายการแพ้ยา (ไม่ให้ซ้ำ) และตรวจว่ามีแพ้ penicillin ไหม
+allergies = {"aspirin", "penicillin"}
+print("penicillin" in allergies)
+
+// =======================
+// =======================
+
+# Task 8: รายการผู้ป่วยหลายคน (list of dict) แล้วเขียนฟังก์ชันกรองผู้สูงอายุ (>= 65)
+
+patients = [
+    {"name": "Somchai", "age": 50},
+    {"name": "Pranee", "age": 72},
+    {"name": "Ananda", "age": 68}
+]
+
+def get_elderly(patients_list):
+    result = []
+    for p in patients_list:
+        if p["age"] >= 65:
+            result.append(p["name"])
+    return result
+
+print("Elderly:", get_elderly(patients))
+
