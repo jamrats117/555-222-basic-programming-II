@@ -1,0 +1,78 @@
+# Task 1: ฟังก์ชันแสดงข้อมูลผู้ป่วย
+
+def show_patient_info(name, age):
+    print("Patient name:", name)
+    print("Age:", age)
+
+show_patient_info("Somchai", 50)
+
+// =======================
+// =======================
+
+# Task 2: ฟังก์ชันคำนวณ BMI
+
+def calculate_bmi(weight, height_cm):
+    height_m = height_cm / 100
+    bmi = weight / (height_m ** 2)
+    return bmi
+
+bmi_value = calculate_bmi(78, 170)
+print("BMI:", bmi_value)
+
+// =======================
+// =======================
+
+# Task 3: ใช้ฟังก์ชันเดิมกับผู้ป่วยหลายคน
+
+print("Somchai BMI:", calculate_bmi(78, 170))
+print("Pranee BMI:", calculate_bmi(65, 160))
+
+// =======================
+// =======================
+
+# Task 4: ฟังก์ชันแปลผล BMI
+
+def interpret_bmi(bmi):
+    if bmi >= 25:
+        return "Overweight"
+    else:
+        return "Normal"
+
+print(interpret_bmi(27.0))
+print(interpret_bmi(22.5))
+
+// =======================
+// =======================
+
+# Task 5: รับข้อมูลผู้ป่วยเป็น dict
+
+def summarize_patient(patient):
+    bmi = calculate_bmi(patient["weight"], patient["height_cm"])
+    status = interpret_bmi(bmi)
+    print(
+        patient["name"],
+        "BMI =", round(bmi, 1),
+        "(" + status + ")"
+    )
+
+patient_data = {
+    "name": "Somchai",
+    "weight": 78,
+    "height_cm": 170
+}
+
+summarize_patient(patient_data)
+
+// =======================
+// =======================
+
+# Task 6: ใช้ฟังก์ชันเดิมกับผู้ป่วยหลายคน
+
+patients = [
+    {"name": "Somchai", "weight": 78, "height_cm": 170},
+    {"name": "Pranee", "weight": 65, "height_cm": 160},
+    {"name": "Ananda", "weight": 85, "height_cm": 172}
+]
+
+for p in patients:
+    summarize_patient(p)
